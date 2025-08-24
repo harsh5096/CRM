@@ -1,0 +1,99 @@
+.select2-container .select2-selection--single {
+    height: 38px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 38px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 38px !important;
+}
+
+/* Quantity Input Order-create */
+.quantityInput {
+    width: 50px !important;
+    padding: 6px 3px;
+    text-align: center;
+    border: 1px solid #cfb1b1;
+    outline: 0;
+    margin-right: 1px;
+}
+
+/* Admin Dashboard Card Color Styles */
+
+.category-card {
+    background-color: #2D62ED !important;
+    color: white;
+}
+
+/* Royal Blue */
+.products-card {
+    background-color: #00C9A7 !important;
+    color: white;
+}
+
+/* Teal */
+.customers-card {
+    background-color: #17A2B8 !important;
+    color: white;
+}
+
+/* Cyan */
+.staff-card {
+    background-color: #0056D2 !important;
+    color: white;
+}
+
+/* Dark Blue */
+.admins-card {
+    background-color: #6C757D !important;
+    color: white;
+}
+
+/* Dark Gray */
+
+.today-orders-card {
+    background-color: #00A8FF !important;
+    color: white;
+}
+
+/* Sky Blue */
+.total-orders-card {
+    background-color: #FF4C4C !important;
+    color: white;
+}
+
+/* Bright Red */
+
+.daily-report-card {
+    background-color: #004AAD !important;
+    color: white;
+}
+
+/* Deep Blue */
+.monthly-report-card {
+    background-color: #00B4D8 !important;
+    color: white;
+}
+
+/* Light Blue */
+
+.top-selling-card {
+    background-color: #28A745 !important;
+    color: white;
+}
+
+/* Dark Green */
+.low-stock-card {
+    background-color: #FFC107 !important;
+    color: black;
+}
+
+/* Golden Yellow */
+.new-products-card {
+    background-color: #17A2B8 !important;
+    color: white;
+}
+
+/* Cyan */

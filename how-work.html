@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./img/3.svg">
+    <title>How It Works</title>
+    <link rel="stylesheet" href="./css/how-its-work.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+
+    
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo"><img src="./img/1.svg" alt="Logo"></div>
+        <ul class="nav-links">
+                <li><a href="index.php">Home</a></li>
+
+            <div class="auth-buttons">
+                    <button class="login-btn"><a href="admin-login.php">Login</a></button>
+                    <!-- <button class="signup-btn"><a href="admin-login.php">Admin</a></button> -->
+                
+            </div>
+        </ul>
+
+
+        <!-- 3-bar Hamburger Icon -->
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+           
+
+
+
+
+    <header class="hero">
+        <h1>How Our POS System Works</h1>
+        <p>Fast, Secure, and Easy to Use</p>
+        <!-- <button class="btn" onclick="window.location.href='home.html'">Get Started</button> -->
+    </header>
+    
+    <section class="steps">
+        <h2 style="color: black;">Step-by-Step Process</h2>
+        <div class="step">
+            <img src="./img/OIP (1).jpg" alt="Login/Register">
+            <h3>Login/Register</h3>
+            <p>Start by logging into your POS account and gain access to all features.</p>
+        </div>
+        <div class="step">
+            <img src="./img/pexels-photo-5632379.webp" alt="Add Products">
+            <h3>Add Products to Cart</h3>
+            <p>Scan barcodes or manually add products to the cart effortlessly.</p>
+        </div>
+        <div class="step">
+            <img src="./img/pexels-photo-5239804.webp" alt="Process Payment">
+            <h3>Process Payment</h3>
+            <p>Accept multiple payment options, including cash, cards, and digital wallets.</p>
+        </div>
+        <div class="step">
+            <img src="./img/pexels-photo-6684788.webp" alt="Generate Invoice">
+            <h3>Generate Invoice</h3>
+            <p>Print or send digital invoices to customers instantly.</p>
+        </div>
+    </section>
+
+
+    
+    <section class="features">
+        <h2 style="color: black;">Key Features</h2>
+        <div class="feature">
+            <img src="./img/pexels-photo-12935078.webp" alt="Fast Transactions">
+            <h3>Fast Transactions</h3>
+            <p>Speedy and seamless checkout process to enhance efficiency and delight.</p>
+        </div>
+        <div class="feature">
+            <img src="./img/money-card-business-credit-card-50987.webp" alt="Multiple Payment Options">
+            <h3>Multiple Payment </h3>
+            <p>Accept various payment methods, including credit cards, UPI, and wallets.</p>
+        </div>
+        <div class="feature">
+            <img src="img/pexels-photo-7843990.webp" alt="Inventory Management">
+            <h3>Inventory Management</h3>
+            <p>Track stock levels in real-time and receive low-stock alerts.</p>
+        </div>
+        <div class="feature">
+            <img src="./img/image.webp" alt="Secure & Reliable">
+            <h3>Secure & Reliable</h3>
+            <p>Advanced security features ensure safe and reliable transactions.</p>
+        </div>
+    </section>
+
+    <section class="barcode-importance">
+        <h2 >The Power of Barcodes in Our System</h2>
+        <div class="barcode-content">
+            <img src="./img/barcodegun.png" alt="Barcode Example" class="barcode-image"> 
+            <div class="barcode-text">
+                <h3>Why Barcodes Matter</h3>
+                <p>Barcodes are integral to our POS system, offering unparalleled speed and accuracy in transaction processing. By simply scanning a barcode, you can:</p>
+                <ul>
+                    <li><strong>Quickly Identify Products:</strong> Eliminate manual entry and reduce errors.</li>
+                    <li><strong>Speed Up Checkout:</strong> Serve more customers in less time.</li>
+                    <li><strong>Improve Inventory Management:</strong> Track stock levels automatically and efficiently.</li>
+                    <li><strong>Enhance Accuracy:</strong> Ensure correct pricing and product information.</li>
+                </ul>
+                <p>Our system supports various barcode formats, making it versatile for all your business needs.</p>
+            </div>
+        </div>
+    </section>
+    <!--     
+    <section class="cta">
+        <h2>Try It Now</h2>
+        <p>Experience the power of our POS system with a free demo.</p>
+        <button onclick="window.location.href='home.html'">Get Started</button>
+    </section> -->
+    
+   
+<!-- FAQ Section -->
+<section id="faq">
+    <h2 style="color: black;">Frequently Asked Questions</h2>
+    
+    <div class="faq-item">
+        <button class="faq-question">
+            What is a POS system? 
+            <span class="icon">▼</span>
+        </button>
+        <div class="faq-answer">
+            A POS (Point of Sale) system is a combination of hardware and software that helps businesses process sales transactions efficiently.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Can I accept multiple payment methods? 
+            <span class="icon">▼</span>
+        </button>
+        <div class="faq-answer">
+            Yes! Our POS system supports cash, credit/debit cards, UPI, digital wallets, and more.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Does it track inventory automatically? 
+            <span class="icon">▼</span>
+        </button>
+        <div class="faq-answer">
+            Absolutely! The system updates stock levels in real-time whenever a sale is made.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Is my data secure? 
+            <span class="icon">▼</span>
+        </button>
+        <div class="faq-answer">
+            Yes, we use advanced encryption and secure cloud storage to protect your data.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Do you provide customer support? 
+            <span class="icon">▼</span>
+        </button>
+        <div class="faq-answer">
+            Yes! Our support team is available 24/7 to assist you.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            How can I get started? 
+            <span class="icon">▼</span>
+        </button>
+        <div class="faq-answer">
+            Simply sign up for a free trial on our website or contact our sales team for a demo.
+        </div>
+    </div>
+</section>
+
+
+
+
+        
+
+
+<!-- <footer>
+    <div class="footer-container">
+  
+
+        <div class="footer-quick">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Admin / user</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-support">
+            <h2>Support</h2>
+            <ul>
+                <li><a href="#">FAQ's</a></li>
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Article</a></li>
+                <li><a href="#">Contact Support</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Tutorials</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-services">
+            <h2>Services</h2>
+            <ul>
+                <li><a href="#">Inventory Management</a></li>
+                <li><a href="#">Sales Reporting</a></li>
+                <li><a href="#">Online Ordering Integration</a></li>
+                <li><a href="#">Payment Processing</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h2>Contact</h2>
+            <p>info@bitquarktechnologies.com</p>
+            <p>Phone: +1 (587) 969-1888</p>
+            <p>Suite 240 N - 3015 5 <br> Avenue NE Calgary AB T2A 6C9</p>
+            <div class="social-icons">
+                <a href="#" class="fa-brands fa-instagram"></a>
+                <a href="#" class="fa-brands fa-facebook"></a>
+                <a href="#" class="fa-brands fa-linkedin"></a>
+                <a href="#" class="fa-brands fa-twitter"></a>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Your POS. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+</footer> -->
+
+<footer>
+    <div class="footer-container">
+ 
+ 
+        <div class="footer-quick">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="./index.php">Home</a></li>
+                <li><a href="./index.php#features">Features</a></li>
+                <li><a href="./index.php#about">About</a></li>
+                <li><a href="admin-login.php">Admin / user</a></li>
+            </ul>
+        </div>
+       
+        <div class="footer-support">
+            <h2>Support</h2>
+            <ul>
+                <li><a href="#faq">FAQ's</a></li>
+                <li><a href="./how-work.html">How It Works</a></li>
+                <!-- <li><a href="#">Article</a></li> -->
+                <li><a href="./index.php#contact">Contact Support</a></li>
+                <!-- <li><a href="#">Documentation</a></li>
+                <li><a href="#">Tutorials</a></li> -->
+            </ul>
+        </div>
+ 
+        <div class="footer-services">
+            <h2>Services</h2>
+            <ul>
+                <li><a href="#">Inventory Management</a></li>
+                <li><a href="#">Sales Reporting</a></li>
+                <li><a href="#">Online Ordering Integration</a></li>
+                <li><a href="#">Payment Processing</a></li>
+            </ul>
+        </div>
+ 
+        <div class="footer-contact">
+            <h2>Contact</h2>
+            <p>info@bitquarktechnologies.com</p>
+            <p>Phone: +1 (587) 969-1888</p>
+            <p>Suite 240 N - 3015 5 <br> Avenue NE Calgary AB T2A 6C9</p>
+            <div class="social-icons">
+                <a href="#" class="fa-brands fa-instagram"></a>
+                <a href="#" class="fa-brands fa-facebook"></a>
+                <a href="#" class="fa-brands fa-linkedin"></a>
+                <a href="#" class="fa-brands fa-twitter"></a>
+            </div>
+        </div>
+ 
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Bitquark Technologies. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+</footer>
+
+        <script src="./landingpagejs/admin-login.js"></script>
+        <script src="./landingpagejs/get-in-touch.js"></script>
+        <script src="./landingpagejs/how-its-work.js"></script>
+        
+
+    </div>
+
+    <script>
+        function scrollWithOffset(hash, offset = 108) {
+          const el = document.querySelector(hash);
+          if (!el) return;
+          const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+     
+        // Handle scroll after redirect (only if there's a hash)
+        window.addEventListener('load', () => {
+          if (window.location.hash) {
+            setTimeout(() => {
+              scrollWithOffset(window.location.hash);
+            }, 100); // slight delay ensures DOM/render is ready
+          }
+        });
+      </script>
+
+</body>
+
+</html>

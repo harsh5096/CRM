@@ -1,0 +1,81 @@
+# Sensitive Configuration Files
+config/dbcon.php
+*.env
+.env.local
+.env.production
+
+# API Keys and Secrets
+**/stripe-php/init.php
+**/stripe-php/config.php
+**/stripe-php/keys.php
+**/stripe-php/credentials.php
+
+# Project Documentation
+project_documentation.md
+README.md
+*.md
+
+# Log Files
+*.log
+*.txt
+charge_log.txt
+form_submission_log.txt
+low_stock_log.txt
+log.txt
+
+# Uploaded Files
+assets/uploads/
+**/uploads/
+**/image/
+
+# Vendor Dependencies (can be reinstalled)
+vendor/
+**/vendor/
+
+# Composer Files
+composer.lock
+**/composer.lock
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary Files
+*.tmp
+*.temp
+*.cache
+
+# Database Files
+*.sql
+*.db
+*.sqlite
+
+# Backup Files
+*.bak
+*.backup
+*.old
+
+# Session Files
+sessions/
+tmp/
+
+# Error Logs
+error_log
+access_log
+
+# Configuration Files with Sensitive Data
+**/config.php
+**/database.php
+**/db.php
