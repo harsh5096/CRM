@@ -1,0 +1,82 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+}
+
+.container-fluid {
+    padding: 30px;
+}
+
+.dashboard-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-link {
+    background-color: #e8f5e9;
+    color: #388e3c;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.dashboard-link:hover {
+    background-color: #c8e6c9;
+    color: #2e7d32;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .col-md-3 {
+        width: 100%;
+    }
+}
+
+/* Chart adjustments */
+canvas {
+    width: 100% !important; /* Ensure charts fill their container */
+}
+
+.text-sm {
+    font-size: 0.8rem;
+}
+
+.dashboard-card h6 {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Additional styling for better appearance */
+.container-fluid h1 {
+    color: #336699; /* Example: Dark blue for heading */
+}
+
+.container-fluid hr.border-primary {
+    border-top: 2px solid #336699; /* Example: Primary color for hr */
+}
+
+.dashboard-card .d-flex i {
+    opacity: 0.8; /* Slightly transparent icons */
+}
+
+.dashboard-card .d-flex p {
+    margin-bottom: 3px; /* Reduce margin for better spacing */
+}
+
+.dashboard-card .d-flex h5 {
+    margin-top: 0; /* Align h5 with p */
+}
+
+/* Adjusting Chart spacing */
+.dashboard-card canvas {
+    margin-bottom: 5px;
+}

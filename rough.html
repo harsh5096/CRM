@@ -1,0 +1,782 @@
+<?php require "./config/function.php" ?> 
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Dashboard - User</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="./css/user-dashboard.css" rel="stylesheet" />
+    <link href="./css/admindashboard.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="sb-nav-fixed">
+<?php require "./includes1/navbar.php" ?> 
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Core</div>
+                        <a class="nav-link" href="index.html">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+                        <a class="nav-link" href="create-order.html">
+                            <div class="sb-nav-link-icon"><i class="fas fa-box"></i></div>
+                            Create Order
+                        </a>
+
+                        <a class="nav-link" href="order-list.html">
+                            <div class="sb-nav-link-icon"><i class="fas fa-list"></i></div>
+                            Order List
+                        </a>
+
+                        <div class="sb-sidenav-menu-heading">Interface</div>
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+                            data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
+                            <div class="sb-nav-link-icon"><i class="fas fa-list-alt"></i></div>
+                            Categories
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne"
+                            data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="create-categories.html">Create Categories</a>
+                                <a class="nav-link" href="show-categories.html">Show Categories</a>
+                            </nav>
+                        </div>
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages"
+                            aria-expanded="false" aria-controls="collapsePages">
+                            <div class="sb-nav-link-icon"><i class="fas fa-box"></i></div>
+                            Product
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapsePages" aria-labelledby="headingTwo"
+                            data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="create-product.html">
+                                    <div class="sb-nav-link-icon"><i class="fas fa-plus-circle"></i></div>
+                                    Create Product
+                                </a>
+
+                                <a class="nav-link" href="show-product.html">
+                                    <div class="sb-nav-link-icon"><i class="fas fa-box-open"></i></div>
+                                    Show Product
+                                </a>
+                            </nav>
+                        </div>
+
+
+                        <div class="sb-sidenav-menu-heading">Manage Users</div>
+
+                        <!-- Customer Dropdown -->
+                        <a class="nav-link collapsed d-flex justify-content-between align-items-center" href="#"
+                            data-bs-toggle="collapse" data-bs-target="#customerCollapse" aria-expanded="false"
+                            aria-controls="customerCollapse">
+                            <div class="d-flex align-items-center">
+                                <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                                <span class="ms-2">Customer</span>
+                            </div>
+                            <i class="fas fa-angle-down"></i> <!-- Dropdown icon aligned properly -->
+                        </a>
+
+                        <!-- Dropdown Items -->
+                        <div class="collapse" id="customerCollapse">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="create-customer.html">Create Customer</a>
+                                <a class="nav-link" href="show-customer.html">Show Customer</a>
+                            </nav>
+                        </div>
+
+                        <!-- Staff Dropdown (Fixed ID conflict) -->
+                        <a class="nav-link collapsed d-flex justify-content-between align-items-center" href="#"
+                            data-bs-toggle="collapse" data-bs-target="#staffCollapse" aria-expanded="false"
+                            aria-controls="staffCollapse">
+                            <div class="d-flex align-items-center">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user-tie"></i>
+                                </div>
+                                <span class="ms-2">Staff</span>
+                            </div>
+                            <i class="fas fa-angle-down"></i> <!-- Dropdown icon aligned properly -->
+                        </a>
+
+                        <!-- Dropdown Items -->
+                        <div class="collapse" id="staffCollapse">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="create-staff.html">Create Staff</a>
+                                <a class="nav-link" href="show-staff.html">View Staff</a>
+                            </nav>
+                        </div>
+
+
+            </nav>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+        <div id="layoutSidenav_content">
+          
+        <link rel="stylesheet" href="../css/admindashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid px-4">
+
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mt-4 mb-5 text-center fw-bold text-dark">User Dashboard</h1>
+            <?php alertMessage(); ?>
+        </div>
+
+        <div class="col-md-3 p-4  mt-2.5 mb3">
+            <div class="dashboard-card p-3 rounded shadow-sm text-center">
+                <i class="fas fa-tags fa-3x mb-2 text-primary"></i>
+                <h5>Categories</h5>
+                <h4><?= getCount('categories'); ?></h4>
+            </div>
+        </div>
+
+        <div class="col-md-3 p-4  mt-2.5 mb-4">
+            <div class="dashboard-card p-3 rounded shadow-sm text-center">
+                <i class="fas fa-box-open fa-3x mb-2 text-success"></i>
+                <h5>Products</h5>
+                <h4><?= getCount('products'); ?></h4>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-card p-4 rounded shadow-sm">
+                <canvas id="userChart" height="150"></canvas>
+                <h6 class="text-center mt-2 text-sm">Users</h6>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-card p-4 rounded shadow-sm">
+                <canvas id="orderChart" height="150"></canvas>
+                <h6 class="text-center mt-2 text-sm">Orders</h6>
+            </div>
+        </div>
+
+        <div class="col-md-12 mb-4">
+            <hr class="border-primary">
+            <h5 class="text-center fw-bold text-black">Quick Links</h5>
+        </div>
+
+        <!-- <div class="col-md-3 mb-4">
+            <a href="daily-report.php" class="dashboard-link p-3 rounded shadow-sm d-block text-center">
+                <i class="fas fa-file-alt fa-1x mb-1"></i>
+                Daily Report
+            </a>
+        </div> -->
+        <div class="col-md-3 mb-4">
+    <a href="daily-report.php" class="dashboard-link p-3 rounded shadow-sm d-flex flex-column align-items-center justify-content-center text-center">
+        <i class="fas fa-file-alt fa-2x mb-2"></i>
+        <span>Daily Report</span>
+    </a>
+</div>
+
+
+<div class="col-md-3 mb-4">
+    <a href="monthly-report.php" class="dashboard-link p-3 rounded shadow-sm d-flex flex-column align-items-center justify-content-center text-center">
+        <i class="fas fa-calendar-alt fa-2x mb-2"></i>
+        <span>Monthly Report</span>
+    </a>
+</div>
+
+<div class="col-md-3 mb-4">
+    <a href="top-selling-products.php" class="dashboard-link p-3 rounded shadow-sm d-flex flex-column align-items-center justify-content-center text-center">
+        <i class="fas fa-chart-line fa-2x mb-2"></i>
+        <span>Top Selling Products</span>
+    </a>
+</div>
+
+<div class="col-md-3 mb-4">
+    <a href="low-stock-products.php" class="dashboard-link p-3 rounded shadow-sm d-flex flex-column align-items-center justify-content-center text-center">
+        <i class="fas fa-warehouse fa-2x mb-2"></i>
+        <span>Low Stock Products</span>
+    </a>
+</div>
+
+<div class="col-md-3 mb-4">
+    <a href="new-products.php" class="dashboard-link p-3 rounded shadow-sm d-flex flex-column align-items-center justify-content-center text-center">
+        <i class="fas fa-plus-circle fa-2x mb-2"></i>
+        <span>Newly Added Products</span>
+    </a>
+</div>
+
+
+    </div>
+</div>
+
+<script>
+
+    // User Chart (Customers, Staff, Admins)
+    new Chart(document.getElementById('userChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Customers', 'Staff', 'Admins'],
+            datasets: [{
+                data: [<?= getCount('customers'); ?>, <?= getCount('staff'); ?>, <?= getCount('admins'); ?>],
+                backgroundColor: ['#ff9f40', '#4bc0c0', '#9966ff'],
+            }],
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false,
+                }
+            }
+        }
+    });
+
+    // Order Chart (Today Orders, Total Orders)
+    new Chart(document.getElementById('orderChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Today', 'Total'],
+            datasets: [{
+                data: [
+                    <?php
+                    $todayDate = date('Y-m-d');
+                    $todayOrders = mysqli_query($conn, "SELECT * FROM orders WHERE order_date = '$todayDate'");
+                    echo ($todayOrders && mysqli_num_rows($todayOrders) > 0) ? mysqli_num_rows($todayOrders) : "0";
+                    ?>,
+                    <?= getCount('orders'); ?>
+                ],
+                backgroundColor: ['#5c6bc0', '#26a69a'],
+            }],
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false,
+                }
+            }
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+            
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; Your Website 2025</div>
+                        <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+   
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <footer class="py-4 bg-light mt-auto">
+    <div class="container-fluid px-4">
+        <div class="d-flex align-items-center justify-content-between small">
+            <div class="text-muted">Copyright &copy; Your Website 2025</div>
+            <div>
+                <a href="#">Privacy Policy</a>
+                &middot;
+                <a href="#">Terms &amp; Conditions</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html> -->
+
+
+
+
+
+
+<!-- 
+            
+<footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; Your Website 2025</div>
+                        <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+    
+
+
+<script>
+
+    // User Chart (Customers, Staff, Admins)
+    new Chart(document.getElementById('userChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Customers', 'Staff', 'Admins'],
+            datasets: [{
+                data: [<?= getCount('customers'); ?>, <?= getCount('staff'); ?>, <?= getCount('admins'); ?>],
+                backgroundColor: ['#ff9f40', '#4bc0c0', '#9966ff'],
+            }],
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false,
+                }
+            }
+        }
+    });
+
+    // Order Chart (Today Orders, Total Orders)
+    new Chart(document.getElementById('orderChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Today', 'Total'],
+            datasets: [{
+                data: [
+                    <?php
+                    $todayDate = date('Y-m-d');
+                    $todayOrders = mysqli_query($conn, "SELECT * FROM orders WHERE order_date = '$todayDate'");
+                    echo ($todayOrders && mysqli_num_rows($todayOrders) > 0) ? mysqli_num_rows($todayOrders) : "0";
+                    ?>,
+                    <?= getCount('orders'); ?>
+                ],
+                backgroundColor: ['#5c6bc0', '#26a69a'],
+            }],
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false,
+                }
+            }
+        }
+    });
+</script>
+
+   
+</body>
+
+</html> -->
+
+
+
+
+
+
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0px 0px;
+    font-size: 1rem;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect for nav links */
+.nav-link:hover {
+    background-color: #444;
+    color: #f0f0f0;
+    transform: translateX(10px);
+}
+
+/* Add a subtle shadow to the icon */
+.nav-link:hover .sb-nav-link-icon {
+    color: #f0f0f0; /* Change icon color on hover */
+    transition: all 0.3s ease;
+}
+
+/* Animation for arrow icon (on hover) */
+.sb-sidenav-collapse-arrow {
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover .sb-sidenav-collapse-arrow {
+    transform: rotate(180deg); /* Rotate the arrow when the link is hovered */
+}
+
+/* Custom styling for the nested nav items */
+.sb-sidenav-menu-nested .nav-link {
+    padding-left: 30px; /* Indent nested items */
+}
+
+/* Optional: style for active links (if you have active state logic) */
+.nav-link.active {
+    background-color: #007bff;
+    color: white;
+}
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener("click", function (event) {
+            event.preventDefault();
+            document.body.classList.toggle("sb-sidenav-toggled");
+        });
+    }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+<?php
+session_start();
+
+// Check if the user is logged in, if so, redirect them to the dashboard
+if (isset($_SESSION['loggedIn'])) {
+    header('Location: staff-dashboard.php');  // Redirect to the appropriate page
+    exit();
+}
+
+// Prevent the login page from being cached
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");  // Expired date
+?>
+
+<?php require 'config/function.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin & User Login</title>
+    <link rel="stylesheet" href="./css/admin-login1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script type="text/javascript">
+    // Prevent Back Button
+    function preventBack() {
+        window.history.pushState(null, "", window.location.href);
+        window.onpopstate = function () {
+            window.history.pushState(null, "", window.location.href);
+        };
+    }
+
+    window.onload = function () {
+        preventBack();
+    };
+</script>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><img src="./img/1.svg" alt="Logo"></div>
+        <ul class="nav-links">
+            <li><a href="index.php">Home</a></li>
+            <div class="auth-buttons">
+                <button class="login-btn"><a href="admin-login.php">Login</a></button>
+                <!-- <button class="signup-btn"><a href="admin-login.php">Admin</a></button> -->
+            </div>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+
+
+
+    <div  class="container">
+        <div class="container-left">
+            <div id="adminForm" class="form-container active">
+            <?php alertMessage(); ?>
+                <h2 style="    color: Black;  padding-bottom: 19px;
+font-size: 25px;">Admin Login</h2>
+                <form action="login-code.php" method="POST">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit" name="loginBtn" class="submit-btn">Login</button>
+                </form>
+            </div>
+
+            <div id="userForm" class="form-container">
+            <?php alertMessage(); ?>
+                <h2>User Login</h2>
+                <form action="login-code.php" method="POST">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit" name="userloginBtn" class="submit-btn">Login</button>
+                </form>
+            </div>
+
+            <div class="toggle-btn">
+                <button id="adminBtn" class="active" onclick="toggleForm('admin')">Admin</button>
+                <button id="userBtn" onclick="toggleForm('user')">User</button>
+            </div>
+        </div>
+        <div class="image-section">
+            <img src="./img/1.svg" alt="company-related information">
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <footer>
+
+    <div class="footer-container">
+  
+
+        <div class="footer-quick">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Admin / user</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-support">
+            <h2>Support</h2>
+            <ul>
+                <li><a href="#">FAQ's</a></li>
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Article</a></li>
+                <li><a href="#">Contact Support</a></li>
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">Tutorials</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-services">
+            <h2>Services</h2>
+            <ul>
+                <li><a href="#">Inventory Management</a></li>
+                <li><a href="#">Sales Reporting</a></li>
+                <li><a href="#">Customer Loyalty Programs</a></li>
+                <li><a href="#">Online Ordering Integration</a></li>
+                <li><a href="#">Payment Processing</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h2>Contact</h2>
+            <p>Email: info@yourpos.com</p>
+            <p>Phone: +1 (123) 456-7890</p>
+            <p>Address: 123 Main Street, City, Country</p>
+            <div class="social-icons">
+                <a href="#" class="fa-brands fa-instagram"></a>
+                <a href="#" class="fa-brands fa-facebook"></a>
+                <a href="#" class="fa-brands fa-linkedin"></a>
+                <a href="#" class="fa-brands fa-twitter"></a>
+            </div>
+        </div>
+
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Your POS. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+</footer>
+
+    <script src="./landingpagejs/admin-login.js"></script>
+
+</body>
+</html>
+
+<?php ?>
+
+
+
+
+
+
+
+
+<!-- // admin loin -->
+<?php
+
+require './config/function.php';
+
+// Pressing Sign In Button
+if (isset($_POST['loginBtn'])) {
+    $email = validate($_POST['email']);
+    $password = validate($_POST['password']);
+
+    // Checking the fields are filled or not
+    if ($email != '' && $password != '') {
+        $query = "SELECT * FROM admins WHERE email='$email' LIMIT 1";
+        $result = mysqli_query($conn, $query);
+
+        // Email checking
+        if ($result) {
+
+            if (mysqli_num_rows($result) == 1) {
+
+                // Password matching
+                $row = mysqli_fetch_assoc($result);
+                $hashedPassword = $row['password'];
+
+                if (!password_verify($password, $hashedPassword)) {
+                    redirect('admin-login.php', 'Invalid Password');
+                }
+
+                // Storing Authentication Data
+
+                $_SESSION['loggedIn'] = true;
+                $_SESSION['loggedInUser'] = [
+                    'user_id' => $row['id'],
+                    'name' => $row['name'],
+                    'email' => $row['email'],
+                    'phone' => $row['phone'],
+                ];
+
+                redirect('admin/index.php', 'Logged In Successfully');
+            } else {
+                redirect('admin-login.php', 'Invalid Email Address');
+            }
+        } else {
+            redirect('admin-login.php', 'Something Went Wrong');
+        }
+    } else {
+        redirect('admin-login.php', 'All feilds are mandatory');
+    }
+}
+
+
+
+
+
+//userlogin
+
+if (isset($_POST['userloginBtn'])) {
+    $email = validate($_POST['email']);
+    $password = validate($_POST['password']);
+
+    // Checking the fields are filled or not
+    if ($email != '' && $password != '') {
+        $query = "SELECT * FROM staff WHERE email='$email' LIMIT 1";
+        $result = mysqli_query($conn, $query);
+
+        // Email checking
+        if ($result) {
+
+            if (mysqli_num_rows($result) == 1) {
+
+                // Password matching
+                $row = mysqli_fetch_assoc($result);
+                $hashedPassword = $row['password'];
+
+                if (!password_verify($password, $hashedPassword)) {
+                    redirect('admin-login.php', 'Invalid Password');
+                }
+
+                // Storing Authentication Data
+
+                $_SESSION['loggedIn'] = true;
+                $_SESSION['loggedInUser'] = [
+                    'user_id' => $row['id'],
+                    'name' => $row['name'],
+                    'email' => $row['email'],
+                    'phone' => $row['phone'],
+                ];
+
+                redirect('staff-dashboard.php', 'Logged In Successfully');
+            } else {
+                redirect('admin-login.php', 'Invalid Email Address');
+            }
+        } else {
+            redirect('admin-login.php', 'Something Went Wrong');
+        }
+    } else {
+        redirect('admin-login.php', 'All feilds are mandatory');
+    }
+}
