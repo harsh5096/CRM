@@ -1,15 +1,19 @@
 # Sensitive Configuration Files
-.env
-.env.local
-.env.production
 config/dbcon.php
 *.env
+.env.local
+.env.production
 
 # API Keys and Secrets
 **/stripe-php/init.php
 **/stripe-php/config.php
 **/stripe-php/keys.php
 **/stripe-php/credentials.php
+
+# Project Documentation
+project_documentation.md
+README.md
+*.md
 
 # Log Files
 *.log
@@ -75,4 +79,3 @@ access_log
 **/config.php
 **/database.php
 **/db.php
->>>>>>> 66705dc6275a3c383ca892568f23ce6442cdb8d2
